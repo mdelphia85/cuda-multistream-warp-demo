@@ -1,0 +1,146 @@
+CUDA Multi‑Stream Warp‑Level Pipeline Demo
+A high‑performance CUDA demonstration showcasing multi‑stream concurrency, overlapped compute and memory transfers, shared‑memory tiling, and warp‑level reductions — all in one unified pipeline.
+This project is designed as a compact but powerful example of modern GPU programming techniques.
+
+🚀 Overview
+This project implements a fully asynchronous, multi‑stream CUDA pipeline that performs:
+
+Vector addition
+
+Shared‑memory block reductions
+
+Warp‑level reductions using __shfl_down_sync
+
+Overlapped Host→Device transfers, kernel execution, and Device→Host transfers
+
+Per‑stream timing and benchmarking
+
+The result is a clean, production‑style CUDA example demonstrating how to maximize GPU throughput and hide latency using concurrency and memory hierarchy optimizations.
+
+⚙️ Key Features
+1. Multi‑Stream Concurrency
+Each stream runs an independent pipeline:
+
+Asynchronous Host→Device transfers
+
+Kernel execution
+
+Asynchronous Device→Host transfers
+
+This allows the GPU to overlap work and achieve higher throughput.
+
+2. Overlapped Compute + Transfer
+By using pinned memory and asynchronous copies, the GPU can:
+
+Transfer data for Stream 0
+
+Execute kernels for Stream 1
+
+Transfer results for Stream 2
+
+All at the same time.
+
+3. Shared‑Memory Optimization
+The kernel uses shared memory to perform fast block‑level reductions, minimizing global memory traffic.
+
+4. Warp‑Level Primitives
+The final reduction step uses warp shuffle intrinsics:
+
+__shfl_down_sync(mask, value, offset)
+
+This eliminates shared memory usage inside the warp and improves performance.
+
+5. Full Pipeline Benchmarking
+Each stream reports:
+
+Host→Device time
+
+Kernel time
+
+Device→Host time
+
+Total pipeline time
+
+Sum of all computed values
+
+This provides a clear performance profile of the GPU pipeline.
+
+📊 Example Output
+Code
+=== CUDA Multi-Stream Shared-Memory + Warp-Level Benchmark ===
+Stream 0:
+  Host -> Device: 0.123328 ms
+  Kernel:         0.13584 ms
+  Device -> Host: 0.052128 ms
+  Total:          0.311296 ms
+  Sum(C):         98304
+
+Stream 1:
+  Host -> Device: 0.134752 ms
+  Kernel:         0.041792 ms
+  Device -> Host: 0.066784 ms
+  Total:          0.243328 ms
+  Sum(C):         131072
+These numbers demonstrate real concurrency — Stream 1 finishes significantly faster due to overlapped execution.
+
+🧠 Why This Project Matters
+This demo goes beyond basic CUDA examples. It shows:
+
+How to build real GPU pipelines
+
+How to hide latency using streams and async operations
+
+How to optimize kernels using shared memory
+
+How to use warp intrinsics for high‑performance reductions
+
+How to measure GPU performance accurately with CUDA events
+
+These are the techniques used in production GPU applications such as:
+
+Deep learning frameworks
+
+Real‑time graphics engines
+
+Scientific computing pipelines
+
+High‑throughput data processing systems
+
+🛠️ Build Instructions
+Compile with NVCC:
+
+Code
+nvcc main.cu -o vectorAdd.exe -arch=sm_86
+Run:
+
+Code
+vectorAdd.exe
+📂 Project Structure
+Code
+cuda-multistream-warp-demo/
+│
+├── main.cu            # Full CUDA pipeline implementation
+├── vectorAdd.exe      # Compiled executable (Windows)
+└── README.md          # Project documentation
+🧩 Concepts Demonstrated
+Asynchronous memory transfers
+
+Pinned (page‑locked) host memory
+
+CUDA streams
+
+Shared memory
+
+Warp shuffle intrinsics
+
+Block‑level and warp‑level reductions
+
+Event‑based timing
+
+Multi‑stream concurrency
+
+Overlapped compute + transfer
+
+🌟 Author
+Matthew Delphia
+GPU Programming & Systems Engineering
